@@ -14,6 +14,36 @@ st.set_page_config(
 )
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+import time
+
+def generate_ai(prompt):
+    models = [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+    ]
+
+    last_error = None
+
+    for model in models:
+        for attempt in range(3):
+            try:
+                return client.models.generate_content(
+                    model=model,
+                    contents=prompt
+                )
+            except Exception as exc:
+                last_error = exc
+                status_code = getattr(exc, "status_code", None)
+
+                if status_code == 503:
+                    time.sleep(2 ** attempt)
+                    continue
+
+                raise
+
+    raise last_error
 
 st.title("🎯 AI Customer Success Copilot")
 st.caption("Portfolio intelligence • Customer health • Risk prioritisation")
@@ -282,10 +312,7 @@ Separate observations from recommendations.
         with st.spinner(
             "Analysing account..."
         ):
-            response = client.models.generate_content(
-                model="gemini-3.1-flash-lite",
-                contents=prompt
-            )
+            response = generate_ai(prompt)
 
         st.markdown(
             "#### Copilot response"
@@ -347,10 +374,7 @@ Do not invent metrics, achievements or customer statements.
 """
 
     with st.spinner("Generating QBR..."):
-        qbr_response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=qbr_prompt
-        )
+        qbr_response = generate_ai(qbr_prompt)
 
     st.markdown("#### QBR Brief")
     st.write(qbr_response.text)
@@ -396,10 +420,7 @@ Account signal: {account['account_signal']}
 """
 
     with st.spinner("Drafting email..."):
-        email_response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=email_prompt
-        )
+        email_response = generate_ai(email_prompt)
 
     st.markdown("#### Customer Email")
     st.write(email_response.text)
