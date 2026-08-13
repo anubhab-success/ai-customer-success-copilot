@@ -1,0 +1,11 @@
+customer,arr,usage_score,usage_trend_pct,open_tickets,days_to_renewal,nps,exec_touches_90d,expansion_signals,account_signal
+Northstar Health,420000,48,-22,3,62,6.8,5,2,"API adoption stalled; critical support issues; executive sponsor disengaged."
+Orion Retail,275000,34,-17,4,76,7.2,6,1,"Usage declining; onboarding milestone missed; integration blocker unresolved."
+Aster Manufacturing,360000,55,-9,2,55,6.9,7,1,"Usage softness with approaching renewal and limited stakeholder engagement."
+Maple Education,125000,46,-13,2,93,7.5,8,1,"Usage declined after implementation handover; champion remains positive."
+Cedar Logistics,190000,68,3,1,112,8.1,9,2,"Healthy usage but support volume is elevated."
+Summit Telecom,480000,72,2,1,119,8.3,9,2,"Stable account with an open technical escalation."
+BluePeak Finance,310000,91,8,0,133,8.9,11,4,"Strong adoption and multiple teams requesting expansion."
+Pioneer Energy,520000,88,11,0,164,8.7,12,5,"Strong product adoption with clear cross-sell potential."
+Vertex Media,150000,79,14,0,201,9.1,10,3,"High engagement and customer interest in additional seats."
+Harbor Insurance,235000,96,19,0,248,9.4,13,4,"Excellent health and strong expansion potential."
